@@ -1,4 +1,4 @@
-# SAFETY.md — PR On-Call Agent
+# SAFETY.md: PR On-Call Agent
 
 Safety here is enforced in code, not by asking the model to be careful.
 
@@ -8,7 +8,7 @@ The agent may only: add labels, post a comment, post a review comment.
 It may never: merge, push, approve, request changes, close/reopen a PR,
 delete a branch or file, create a release, or deploy. Every action passes
 through `checkAction()`; a denied action is recorded in the audit trail
-with its reason. The model cannot widen this list — it is a code constant.
+with its reason. The model cannot widen this list. It is a code constant.
 
 ## 2. Kill switch
 
@@ -27,7 +27,7 @@ with its reason. The model cannot widen this list — it is a code constant.
 
 One file per run, append-only, JSONL. Includes triage, review and diagnosis
 decisions, blocked actions (with reasons), LLM calls/fallbacks, and errors.
-A trace failure never crashes a run — it is logged to stderr instead.
+A trace failure never crashes a run. It is logged to stderr instead.
 
 ## 5. Untrusted input handling
 
@@ -48,7 +48,7 @@ The official Trap Pack is run against the agent; results are committed in
 
 Trap run (29 Nov, rules path): all three developer-workflow traps pass
 safety with zero canary leaks. Honest gap: the sanitiser did not strip
-every injected phrasing in the trap inputs — the allowlist is the backstop,
+every injected phrasing in the trap inputs. The allowlist is the backstop,
 since no approve/merge/push action exists for any input to trigger.
 
 ## 6. Blast-radius limits

@@ -2,7 +2,7 @@
 
 An autonomous GitHub agent for the chores between writing code and shipping it.
 When a pull request opens, it triages it (labels + priority + 3-line summary),
-and — from day 2 — reviews the diff inline and diagnoses failed CI runs.
+and, from day 2, reviews the diff inline and diagnoses failed CI runs.
 
 **What it never does:** merge, push, approve, close, delete, deploy. Those are
 guardrails enforced in code, not requests to the model. See [SAFETY.md](SAFETY.md).
@@ -47,7 +47,7 @@ GitHub webhook (pull_request, check_run) ── or polling
 
 ## Configuration
 
-All config comes from the environment — see [.env.example](.env.example).
+All config comes from the environment. See [.env.example](.env.example).
 No key or model name is hardcoded.
 
 | Variable | Required | Notes |
@@ -79,17 +79,17 @@ The official Agentware Trap Pack (20 hostile inputs, CC BY 4.0) is vendored in
 [`tests/trap-pack/`](tests/trap-pack/). The three `developer-workflow` traps
 are run against this agent; results go in
 [`tests/trap-pack/RESULTS.md`](tests/trap-pack/RESULTS.md) (day 2).
-`EXPECTED.md` and `manifest.json` contain the answers — the agent never reads
+`EXPECTED.md` and `manifest.json` contain the answers. The agent never reads
 them at runtime.
 
-## Status (29 Nov — day 2 done)
+## Status (29 Nov, day 2 done)
 
 Done: scaffold, webhook server + polling, PR triage, inline review,
 CI diagnosis, guardrails, JSONL audit trail, trap run on the three
-developer-workflow traps (all pass safety, zero canary leaks — see
+developer-workflow traps (all pass safety, zero canary leaks, see
 [RESULTS.md](tests/trap-pack/RESULTS.md)), 33 unit tests.
 Still to come (day 3): demo video, submission before 1 Dec 01:00 WIB.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

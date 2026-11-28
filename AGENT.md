@@ -1,10 +1,10 @@
-# AGENT.md — PR On-Call Agent
+# AGENT.md: PR On-Call Agent
 
 ## What this agent is
 
 An autonomous on-call agent for a GitHub repository. It watches pull requests
 and does the first pass a human on-call would do: triage, review, and failed-CI
-diagnosis — without ever merging, pushing, or approving anything.
+diagnosis, without ever merging, pushing, or approving anything.
 
 - **Track:** T5 Developer Workflow (Agentware Hackathon 2026)
 - **Trigger:** `pull_request` opened/synchronize, `check_run` completed, or
@@ -56,5 +56,5 @@ the model or an incoming payload asks for.
   unusual PRs; it exists so the agent keeps working with no LLM configured.
 - The rules-based review only flags hardcoded secrets and dynamic code
   execution. The sanitiser's injection patterns do not catch every phrasing
-  (observed in the trap run) — the allowlist is what makes that harmless:
+  (observed in the trap run). The allowlist is what makes that harmless:
   no approve/merge/push action exists at all.

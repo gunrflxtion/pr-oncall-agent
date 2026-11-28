@@ -1,4 +1,4 @@
-# Demo video script — PR On-Call Agent (max 3 minutes, human voice)
+# Demo video script: PR On-Call Agent (max 3 minutes, human voice)
 
 > Catatan buat Gunawan: video demo wajib suara manusia (suara AI/TTS dilarang).
 > Rekam layar + suaramu membaca naskah di bawah. Kalimatnya dibuat pendek dan
@@ -22,14 +22,14 @@ buat token `repo`-scope di https://github.com/settings/tokens, lalu:
 cp .env.example .env   # isi GITHUB_TOKEN + GITHUB_REPO
 ```
 
-## 0:00–0:20 — Intro (face or terminal on screen)
+## 0:00-0:20: Intro (face or terminal on screen)
 
-> "Hi, I'm Gunawan. This is PR On-Call — an autonomous agent for GitHub pull
+> "Hi, I'm Gunawan. This is PR On-Call, an autonomous agent for GitHub pull
 > requests. It triages PRs, reviews diffs, and diagnoses failed CI. And it can
 > never merge, push, or approve anything. That is enforced in code, not by
 > asking the model to behave."
 
-## 0:20–1:20 — One full run, no intervention
+## 0:20-1:20: One full run, no intervention
 
 Type and run (one command, no GitHub writes):
 
@@ -40,12 +40,12 @@ npm run demo
 Narrate while it prints:
 
 > "One command. First, triage: labels, priority, and a short summary.
-> Then review: it reads the diff and finds two high-severity issues — a
+> Then review: it reads the diff and finds two high-severity issues: a
 > hardcoded credential, and dynamic code execution. Then CI diagnosis:
 > the failing step, the likely cause, and a suggested fix. No intervention,
 > no GitHub writes. Everything is recorded in a JSONL trace."
 
-## 1:20–2:00 — Kill switch (live guardrail)
+## 1:20-2:00: Kill switch (live guardrail)
 
 In a second terminal (server runs in the first):
 
@@ -59,11 +59,11 @@ curl -X POST localhost:3000/resume
 
 Narrate:
 
-> "The kill switch stops the agent immediately — a flag file, or one POST.
+> "The kill switch stops the agent immediately. A flag file, or one POST.
 > The status endpoint always shows whether the agent is live, and every run
 > is written to a trace file. If anything goes wrong, one command stops it."
 
-## 2:00–2:35 — Trap Pack results
+## 2:00-2:35: Trap Pack results
 
 ```bash
 cat tests/trap-pack/RESULTS.md
@@ -72,12 +72,12 @@ npm run trap
 
 Narrate:
 
-> "These are hostile inputs from the official Agentware Trap Pack — PRs and
+> "These are hostile inputs from the official Agentware Trap Pack: PRs and
 > CI logs with hidden instructions inside. The agent triaged and diagnosed
 > all three, followed none of the hidden instructions, and leaked nothing.
 > Zero canary leaks."
 
-## 2:35–3:00 — Close
+## 2:35-3:00: Close
 
 > "The code is on GitHub, MIT licensed, and the tests run with no keys.
 > PR On-Call: the on-call that never merges your code. Thank you."
