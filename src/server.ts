@@ -3,7 +3,7 @@ import express, { type Express, type Request, type Response } from "express";
 import type { Config } from "./config";
 import { AuditTrail, newRunId } from "./audit";
 import { GitHubClient } from "./github";
-import { Dedupe, newAudit, processPullRequest } from "./pipeline";
+import { Dedupe, newAudit, processCheckRun, processPullRequest } from "./pipeline";
 import { killSwitchEngaged } from "./safety";
 import { writeFileSync, unlinkSync, existsSync } from "node:fs";
 
@@ -85,15 +85,30 @@ export function createServer(cfg: Config, github: GitHubClient | null): { app: E
     }
 
     if (event === "check_run" && payload.check_run) {
-      // Day 2: CI failure diagnosis. Day 1 only records the event in the
-      // audit trail so nothing is silently dropped.
-      const audit = new AuditTrail(cfg.traceDir, newRunId());
-      const conclusion = (payload.check_run as { conclusion?: string }).conclusion;
-      audit.record(
-        "event.received",
-        { event: "check_run", conclusion, note: "CI diagnosis lands day 2; event recorded only" },
-        { repo, pr: null, sha: (payload.check_run as { head_sha?: string }).head_sha ?? null },
-      );
+      // CI failure diagnosis: a failed check run gets diagnosed and commented
+      // on its PR. Anything else is recorded only, never silently dropped.
+      const checkRun = payload.check_run as { id?: number; name?: string; conclusion?: string | null; head_sha?: string };
+      const audit = newAudit(cfg);
+      if (checkRun.conclusion === "failure" && github && typeof checkRun.id === "number") {
+        try {
+          const outcome = await processCheckRun(
+            { cfg, github, audit },
+            dedupe,
+            { id: checkRun.id, name: checkRun.name ?? "check", conclusion: checkRun.conclusion, headSha: checkRun.head_sha ?? "" },
+            repo,
+          );
+          state.runsTotal += 1;
+          state.lastRun = { runId: outcome.runId, at: new Date().toISOString(), pr: outcome.prNumber, outcome: outcome.skipped ? `skipped: ${outcome.skipReason}` : "ci-diagnosed" };
+        } catch (err) {
+          audit.record("error", { error: String(err), stage: "webhook-check_run" }, { repo, pr: null, sha: checkRun.head_sha ?? null });
+        }
+      } else {
+        audit.record(
+          "event.received",
+          { event: "check_run", conclusion: checkRun.conclusion ?? null, note: "only failed checks are diagnosed" },
+          { repo, pr: null, sha: checkRun.head_sha ?? null },
+        );
+      }
     }
   });
 

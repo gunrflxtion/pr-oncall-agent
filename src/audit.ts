@@ -7,6 +7,8 @@ export type AuditEventType =
   | "event.received"
   | "event.deduped"
   | "triage.decision"
+  | "review.decision"
+  | "diagnosis.decision"
   | "action.attempt"
   | "action.result"
   | "action.blocked"

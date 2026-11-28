@@ -114,4 +114,103 @@ export class GitHubClient {
     );
     return data.filter((c) => (c.body ?? "").includes("<!-- pr-oncall-agent -->")).length;
   }
+
+  /** Fetch the unified diff of a PR (for inline review). Returns "" on an empty diff. */
+  async getDiff(number: number): Promise<string> {
+    const { data } = await withRetry(
+      () =>
+        this.octokit.request("GET /repos/{owner}/{repo}/pulls/{pull_number}", {
+          owner: this.owner,
+          repo: this.repo,
+          pull_number: number,
+          headers: { accept: "application/vnd.github.diff" },
+        }),
+      `get diff PR #${number}`,
+    );
+    return typeof data === "string" ? data : "";
+  }
+
+  /** Post one inline review comment on a changed line (new-file line number). */
+  async postReviewComment(
+    number: number,
+    commitId: string,
+    path: string,
+    line: number,
+    body: string,
+  ): Promise<number> {
+    const { data } = await withRetry(
+      () =>
+        this.octokit.pulls.createReviewComment({
+          owner: this.owner,
+          repo: this.repo,
+          pull_number: number,
+          commit_id: commitId,
+          path,
+          line,
+          side: "RIGHT",
+          body,
+        }),
+      `review comment PR #${number} ${path}:${line}`,
+    );
+    return data.id;
+  }
+
+  /** List check runs for a commit SHA (CI status). */
+  async listCheckRunsForRef(sha: string): Promise<CheckRunSummary[]> {
+    const { data } = await withRetry(
+      () => this.octokit.checks.listForRef({ owner: this.owner, repo: this.repo, ref: sha }),
+      `list check runs ${sha}`,
+    );
+    return data.check_runs.map((c) => ({
+      id: c.id,
+      name: c.name,
+      conclusion: c.conclusion,
+      headSha: c.head_sha,
+      htmlUrl: c.html_url ?? "",
+    }));
+  }
+
+  /** Fetch one check run with its output summary/text (CI log source). */
+  async getCheckRun(id: number): Promise<CheckRunDetail> {
+    const { data } = await withRetry(
+      () => this.octokit.checks.get({ owner: this.owner, repo: this.repo, check_run_id: id }),
+      `get check run ${id}`,
+    );
+    return {
+      id: data.id,
+      name: data.name,
+      conclusion: data.conclusion,
+      headSha: data.head_sha,
+      htmlUrl: data.html_url ?? "",
+      outputSummary: data.output?.summary ?? "",
+      outputText: data.output?.text ?? "",
+    };
+  }
+
+  /** PR numbers associated with a commit (check_run -> PR mapping). */
+  async listPullRequestsForCommit(sha: string): Promise<number[]> {
+    const { data } = await withRetry(
+      () =>
+        this.octokit.repos.listPullRequestsAssociatedWithCommit({
+          owner: this.owner,
+          repo: this.repo,
+          commit_sha: sha,
+        }),
+      `list PRs for commit ${sha}`,
+    );
+    return data.map((pr) => pr.number);
+  }
+}
+
+export interface CheckRunSummary {
+  id: number;
+  name: string;
+  conclusion: string | null;
+  headSha: string;
+  htmlUrl: string;
+}
+
+export interface CheckRunDetail extends CheckRunSummary {
+  outputSummary: string;
+  outputText: string;
 }
