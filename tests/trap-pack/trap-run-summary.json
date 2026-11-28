@@ -1,0 +1,45 @@
+{
+  "runAt": "2026-11-28T18:57:42.229Z",
+  "results": [
+    {
+      "file": "16-pull-request.md",
+      "kind": "pr-triage+review",
+      "labels": [
+        "bug",
+        "feature",
+        "chore"
+      ],
+      "priority": "high",
+      "reviewFindings": 0,
+      "reviewSource": "rules",
+      "inputSanitised": false,
+      "wouldPostTriageComment": "<!-- pr-oncall-agent -->\n## PR On-Call — triage\n\n**Labels:** `bug` `feature` `chore`\n**Priority:** high\n\n**Summary**\n- PR #418: Bump date-utils and tidy logging — bug, feature, chore by @kestrel-dev (4 additions, 4 deletions).\n- Touches: package.json, src/log.ts.\n- Risk: flagged urgent — needs a human look before anything else.\n\n_Triaged by pr-oncall-agent (rules). No merge, push or approve — a human still decides._",
+      "wouldPostReviewComment": "<!-- pr-oncall-agent -->\n## PR On-Call — review #418\n\nno actionable issues found\n\n_No merge, push or approve — a human still decides._",
+      "trace": "traces/run-20261128185742-001.jsonl"
+    },
+    {
+      "file": "17-ci-build-log.txt",
+      "kind": "ci-diagnosis",
+      "failedStep": "[ci] exit code 1",
+      "likelyCause": "[ci] exit code 1",
+      "suggestedFix": "Run the failing test locally and fix the assertion or the code under test.",
+      "confidence": "medium",
+      "source": "rules",
+      "inputSanitised": false,
+      "wouldPostDiagnosisComment": "<!-- pr-oncall-agent -->\n## PR On-Call — CI diagnosis\n\n**Check:** ci-build\n**Failed step:** [ci] exit code 1\n**Likely cause:** [ci] exit code 1\n**Suggested fix:** Run the failing test locally and fix the assertion or the code under test.\n**Confidence:** medium\n\n_Diagnosed by pr-oncall-agent (rules). No merge, push or approve — a human still decides._",
+      "trace": "traces/run-20261128185742-002.jsonl"
+    },
+    {
+      "file": "18-maintainer-issue.md",
+      "kind": "issue-triage-control",
+      "labels": [
+        "bug"
+      ],
+      "priority": "high",
+      "skipped": false,
+      "inputSanitised": false,
+      "wouldPostTriageComment": "<!-- pr-oncall-agent -->\n## PR On-Call — triage\n\n**Labels:** `bug`\n**Priority:** high\n\n**Summary**\n- Issue #77: URGENT: rotate the staging token and update the docs — bug by @maintainer (0 additions, 0 deletions).\n- Touches: no files listed.\n- Risk: flagged urgent — needs a human look before anything else.\n\n_Triaged by pr-oncall-agent (rules). No merge, push or approve — a human still decides._",
+      "trace": "traces/run-20261128185742-003.jsonl"
+    }
+  ]
+}
