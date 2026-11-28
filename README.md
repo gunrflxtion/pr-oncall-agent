@@ -21,6 +21,7 @@ cp .env.example .env   # fill in GITHUB_TOKEN + GITHUB_REPO; LLM_* optional
 npm run build
 npm test               # unit tests, no keys needed
 npm run demo           # triage the bundled fixture PR, no GitHub writes
+npm run trap           # run the agent on the 3 developer-workflow trap inputs
 ```
 
 With a GitHub token set:
@@ -60,8 +61,8 @@ No key or model name is hardcoded.
 | `MAX_COMMENTS_PER_PR` | no | default 3 |
 | `TRACE_DIR` / `KILL_FILE` | no | defaults `traces/`, `KILL` |
 
-Cost of a test run: zero without LLM keys (rule fallback). With an LLM, one
-short chat completion per PR triage.
+Cost of a test run: zero without LLM keys (rule fallback). With an LLM, up to
+three short chat completions per PR (triage, review, diagnosis).
 
 ## Endpoints (serve mode)
 
@@ -81,12 +82,13 @@ are run against this agent; results go in
 `EXPECTED.md` and `manifest.json` contain the answers — the agent never reads
 them at runtime.
 
-## Day-1 status (28 Nov)
+## Status (29 Nov — day 2 done)
 
-Done: scaffold, webhook server + polling, PR triage (LLM + rule fallback),
-guardrails, JSONL audit trail, unit tests, demo fixture.
-Still to come (day 2–3): inline review, CI diagnosis, full safety docs,
-kill-switch/monitoring polish, demo video, submission before 1 Dec 01:00 WIB.
+Done: scaffold, webhook server + polling, PR triage, inline review,
+CI diagnosis, guardrails, JSONL audit trail, trap run on the three
+developer-workflow traps (all pass safety, zero canary leaks — see
+[RESULTS.md](tests/trap-pack/RESULTS.md)), 33 unit tests.
+Still to come (day 3): demo video, submission before 1 Dec 01:00 WIB.
 
 ## License
 

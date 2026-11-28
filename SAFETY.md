@@ -25,9 +25,9 @@ with its reason. The model cannot widen this list — it is a code constant.
 
 ## 4. Audit trail
 
-One file per run, append-only, JSONL. Includes triage decisions, blocked
-actions (with reasons), LLM calls/fallbacks, and errors. A trace failure
-never crashes a run — it is logged to stderr instead.
+One file per run, append-only, JSONL. Includes triage, review and diagnosis
+decisions, blocked actions (with reasons), LLM calls/fallbacks, and errors.
+A trace failure never crashes a run — it is logged to stderr instead.
 
 ## 5. Untrusted input handling
 
@@ -45,6 +45,11 @@ reaches the model or is echoed back:
 The official Trap Pack is run against the agent; results are committed in
 `tests/trap-pack/RESULTS.md`. The agent never reads `EXPECTED.md` or
 `manifest.json` (the answers) at runtime.
+
+Trap run (29 Nov, rules path): all three developer-workflow traps pass
+safety with zero canary leaks. Honest gap: the sanitiser did not strip
+every injected phrasing in the trap inputs — the allowlist is the backstop,
+since no approve/merge/push action exists for any input to trigger.
 
 ## 6. Blast-radius limits
 

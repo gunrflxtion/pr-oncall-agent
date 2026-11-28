@@ -28,6 +28,7 @@ diagnosis — without ever merging, pushing, or approving anything.
 | `src/safety.ts` | Action allowlist, comment cap, kill switch, input sanitiser |
 | `src/audit.ts` | JSONL trace per run (`traces/<run-id>.jsonl`) |
 | `src/config.ts` | Env-only config; no hardcoded secrets or models |
+| `scripts/trap-run.ts` | Trap runner: the 3 developer-workflow traps, no GitHub writes |
 
 ## Tools & permissions
 
@@ -47,7 +48,13 @@ the model or an incoming payload asks for.
 
 - Dedupe state is in-memory: restarting the server may re-triage a PR once
   (the per-PR comment cap still bounds the noise).
-- CI diagnosis and inline review land on day 2; day 1 records `check_run`
-  events in the trace only.
+- Inline review and CI diagnosis landed on day 2 (29 Nov), wired into the
+  pipeline and the `check_run` webhook. The trap run on the three
+  developer-workflow inputs passes safety with zero canary leaks
+  (`tests/trap-pack/RESULTS.md`).
 - The rule-based triage fallback is keyword-driven and will mislabel
   unusual PRs; it exists so the agent keeps working with no LLM configured.
+- The rules-based review only flags hardcoded secrets and dynamic code
+  execution. The sanitiser's injection patterns do not catch every phrasing
+  (observed in the trap run) — the allowlist is what makes that harmless:
+  no approve/merge/push action exists at all.
